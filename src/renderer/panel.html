@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哥伦比娅 DDL 桌面助手</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="panel-header">
+      <div class="brand">
+        <img id="brand-avatar" class="brand-avatar" src="../../assets/memes/期待.png" alt="哥伦比娅" />
+        <div>
+          <h1>哥伦比娅 · DDL 助手</h1>
+          <p class="subtitle">静谧月光下的约定，我会轻声提醒你</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="tab-switch">
+          <button type="button" class="tab-btn active" data-tab="ddl">DDL 管理</button>
+          <button type="button" class="tab-btn" data-tab="settings">助手设置</button>
+        </nav>
+        <button type="button" id="btn-close-panel" class="icon-btn" title="隐藏面板">✕</button>
+      </div>
+    </header>
+
+    <main id="tab-ddl" class="tab-content active">
+      <section class="stats-bar">
+        <div class="stat-pill"><span>待办</span><strong id="stat-pending">0</strong></div>
+        <div class="stat-pill urgent"><span>紧急</span><strong id="stat-urgent">0</strong></div>
+        <div class="stat-pill overdue"><span>已逾期</span><strong id="stat-overdue">0</strong></div>
+        <div class="stat-pill done"><span>已完成</span><strong id="stat-completed">0</strong></div>
+      </section>
+
+      <section class="editor-card">
+        <form id="ddl-form">
+          <input type="hidden" id="ddl-id" />
+          <div class="form-row">
+            <input type="text" id="ddl-title" placeholder="输入待办 / DDL 标题（例如：提交课程论文）" required maxlength="80" />
+            <input type="datetime-local" id="ddl-due" required />
+          </div>
+          <div class="quick-due-row" id="quick-due-row">
+            <span class="quick-due-label">快捷截止：</span>
+            <button type="button" class="quick-due-btn" data-minutes="30">30分钟后</button>
+            <button type="button" class="quick-due-btn" data-minutes="120">2小时后</button>
+            <button type="button" class="quick-due-btn" data-preset="tonight">今晚23:59</button>
+            <button type="button" class="quick-due-btn" data-minutes="1440">1天后</button>
+            <button type="button" class="quick-due-btn" data-minutes="4320">3天后</button>
+            <button type="button" class="quick-due-btn" data-minutes="10080">7天后</button>
+          </div>
+          <div class="form-row">
+            <select id="ddl-priority" title="优先级">
+              <option value="high">高优先级</option>
+              <option value="medium" selected>中优先级</option>
+              <option value="low">低优先级</option>
+            </select>
+            <input type="text" id="ddl-category" placeholder="分类标签（如：学习 / 工作）" maxlength="20" value="默认" />
+            <input type="text" id="ddl-note" placeholder="备注（可选）" maxlength="120" />
+            <button type="submit" id="btn-submit" class="primary-btn">添加 DDL</button>
+            <button type="button" id="btn-cancel-edit" class="ghost-btn hidden">取消</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="filter-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all">全部</button>
+          <button type="button" class="filter-btn" data-filter="pending">待办</button>
+          <button type="button" class="filter-btn" data-filter="urgent">紧急</button>
+          <button type="button" class="filter-btn" data-filter="completed">已完成</button>
+        </div>
+        <div class="filter-right">
+          <select id="category-filter" title="按分类筛选">
+            <option value="all">全部分类</option>
+          </select>
+          <button type="button" id="btn-clear-completed" class="ghost-btn danger-text">清理已完成</button>
+        </div>
+      </section>
+
+      <section id="ddl-list" class="ddl-list"></section>
+    </main>
+
+    <main id="tab-settings" class="tab-content">
+      <section class="settings-grid">
+        <div class="setting-card">
+          <h3>行为与外观</h3>
+          <label class="setting-row">
+            <span>桌宠状态</span>
+            <select id="set-petVisible">
+              <option value="true">显示在桌面</option>
+              <option value="false">隐藏（仅保留托盘）</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>人物大小</span>
+            <select id="set-scale">
+              <option value="0.8">小 (0.8x)</option>
+              <option value="1">标准 (1.0x)</option>
+              <option value="1.25">大 (1.25x)</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>动作形象</span>
+            <select id="set-petAction">
+              <optgroup label="动态动作">
+                <option value="walk">哥伦比娅 · 走动</option>
+                <option value="sleep">哥伦比娅 · 打瞌睡</option>
+              </optgroup>
+              <optgroup label="静态形象（零功耗）">
+                <option value="static_sing">静态 · 轻声哼唱</option>
+                <option value="static_expect">静态 · 月光微笑</option>
+                <option value="static_goodnight">静态 · 静谧晚安</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>动作播放</span>
+            <select id="set-petMotion">
+              <option value="animated">动态播放</option>
+              <option value="static">静态定格</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>始终置顶</span>
+            <input type="checkbox" id="set-alwaysOnTop" />
+          </label>
+        </div>
+
+        <div class="setting-card">
+          <h3>提醒与系统</h3>
+          <label class="setting-row">
+            <span>随机冒泡间隔</span>
+            <select id="set-bubbleIntervalMinutes">
+              <option value="5">每 5 分钟</option>
+              <option value="10">每 10 分钟</option>
+              <option value="15">每 15 分钟</option>
+              <option value="30">每 30 分钟</option>
+              <option value="60">每 60 分钟</option>
+              <option value="custom">自定义</option>
+            </select>
+          </label>
+          <div id="custom-bubble-row" class="setting-row hidden">
+            <span>自定义间隔</span>
+            <div class="custom-interval-controls">
+              <input type="number" id="set-bubbleIntervalCustom" min="1" max="1440" step="1" value="20" />
+              <span class="unit-label">分钟</span>
+              <button type="button" id="btn-apply-custom-interval" class="mini-btn">应用</button>
+            </div>
+          </div>
+          <label class="setting-row">
+            <span>勿扰模式（暂停自动冒泡）</span>
+            <input type="checkbox" id="set-dndMode" />
+          </label>
+          <label class="setting-row">
+            <span>气泡轻柔提示音</span>
+            <input type="checkbox" id="set-soundEnabled" />
+          </label>
+          <label class="setting-row">
+            <span>开机自启动（Windows）</span>
+            <input type="checkbox" id="set-autoStart" />
+          </label>
+          <div class="setting-actions">
+            <button type="button" id="btn-test-bubble" class="primary-btn">立即冒泡测试</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./panel.js"></script>
+</body>
+</html>

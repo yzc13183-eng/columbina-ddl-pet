@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+out/
+release/
+*.zip
+*.exe
+
+# Logs & runtime data
+*.log
+npm-debug.log*
+pnpm-debug.log*
+columbina-data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哥伦比娅桌面助手</title>
+  <link rel="stylesheet" href="./pet.css" />
+</head>
+<body>
+  <div id="pet-root" class="pet-root">
+    <!-- 头顶 DDL 气泡提示框 -->
+    <div id="bubble" class="bubble hidden">
+      <div id="bubble-tag" class="bubble-tag"></div>
+      <div class="bubble-body">
+        <img id="bubble-meme" class="bubble-meme hidden" alt="" />
+        <div id="bubble-text" class="bubble-text"></div>
+      </div>
+      <div class="bubble-arrow"></div>
+    </div>
+
+    <!-- 哥伦比娅动作动画容器 -->
+    <div id="sprite-box" class="sprite-box">
+      <video
+        id="pet-video"
+        class="pet-video"
+        autoplay
+        loop
+        muted
+        playsinline
+      ></video>
+      <img id="pet-image" class="pet-image hidden" alt="哥伦比娅" />
+      <!-- 固定最大方形交互判定区（不随动画帧移动，仅随小/标准/大缩放） -->
+      <div id="hit-box" class="hit-box" title="左键对话 · 拖拽移动 · 右键打开面板"></div>
+    </div>
+  </div>
+  <script src="./pet.js"></script>
+</body>
+</html>
